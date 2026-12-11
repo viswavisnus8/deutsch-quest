@@ -80,6 +80,7 @@
     if(answer){$('feedback').dataset.result=answer.correct?'correct':'incorrect';$('feedback-label').textContent=answer.correct?'Richtig! Another part of your world lights up.':'Not yet. Let’s learn this one.';$('feedback-explanation').textContent=q.explanation;$('feedback-answer').textContent=q.sentence||q.answer;}
     $('next').disabled=!answer;$('next').textContent=state.index===total(progress.level)-1?'See my result →':'Next question →';$('attempt-note').textContent=answer?(answer.correct?'One more phrase in your pocket.':'This one will be in your review.'):'No timer. Think it through.';
   }
+  let celebratedBerlin=false;
   function renderResult(){
     const n=score(),goal=total(progress.level),pass=n===goal;
     if(n>progress.best[progress.level])progress.best[progress.level]=n;if(pass)progress.proofs[progress.level]={ids:state.ids,answers:state.answers};save();updateWorld();
