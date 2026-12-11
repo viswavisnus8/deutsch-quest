@@ -17,6 +17,7 @@
 .journey-picker{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:#afc8d0;font-size:12px}
 .journey-picker select{min-width:0;width:100%;font:inherit;color:#e8f2ed;background:#20374a;border:1px solid #536e7b;border-radius:8px;padding:9px}
 .berlin-map-button{margin-left:auto;white-space:nowrap}
+.berlin-map-legend{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;font-size:13px;color:#a6ddcc}
 #berlin-map-dialog{max-width:900px;background:#142238;color:#eef4f1;max-height:90dvh;overflow:auto}
 #berlin-map-dialog p{color:#bfd0d6}#berlin-map-dialog .city-scene{width:100%;height:auto;border-radius:14px}
 body[data-chapter="5"] .world-panel,body[data-chapter="6"] .world-panel,body[data-chapter="7"] .world-panel,body[data-chapter="8"] .world-panel,body[data-chapter="9"] .world-panel,body[data-chapter="10"] .world-panel{background:#142b3c}
