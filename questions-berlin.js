@@ -317,7 +317,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "Platform four"
     ],
     "answer": "Platform three",
-    "explanation": "Gleis drei means platform three. Heute means today."
+    "explanation": "Gleis means railway track. At a station, Gleis drei identifies the departure track/platform numbered three. Heute means today."
   },
   {
     "id": "bridge-destination",
@@ -341,7 +341,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "type": "choice",
     "label": "READ THE SIGN",
     "prompt": "“Geöffnet: Montag bis Freitag, 9–18 Uhr.”",
-    "help": "According to this sign, when is the shop open?",
+    "help": "Which of these visits falls within the opening hours on the sign?",
     "options": [
       "Saturday at 10:00",
       "Wednesday at 14:00",
@@ -404,7 +404,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 2,
     "type": "choice",
     "label": "READ THE UPDATE",
-    "prompt": "“Der Zug fährt um 14 Uhr. Er hat zehn Minuten Verspätung.”",
+    "prompt": "„Der Zug soll um 14 Uhr fahren. Er hat zehn Minuten Verspätung.“",
     "help": "What new departure time does this suggest?",
     "options": [
       "13:50",
@@ -412,7 +412,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "14:00"
     ],
     "answer": "14:10",
-    "explanation": "Zehn Minuten Verspätung means a ten-minute delay. Ten minutes after 14:00 is 14:10."
+    "explanation": "The train is scheduled for 14:00. A ten-minute delay suggests departure at 14:10."
   },
   {
     "id": "bridge-plural",
@@ -580,7 +580,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "zwischen"
     ],
     "answer": "unter",
-    "explanation": "Unter means under. Here it describes a location: unter dem Baum."
+    "explanation": "Unter means under. Here it describes a location: unter dem Baum.",
+    "sentence": "Die Katze sitzt unter dem Baum."
   },
   {
     "id": "garden-build",
@@ -628,7 +629,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "hast"
     ],
     "answer": "haben",
-    "explanation": "Use haben with wir: wir haben. Ich habe, du hast, er/sie/es hat."
+    "explanation": "Use haben with wir: wir haben. Ich habe, du hast, er/sie/es hat.",
+    "sentence": "Wir haben eine Karte für den Garten."
   },
   {
     "id": "garden-no",
@@ -682,15 +684,15 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 3,
     "type": "choice",
     "label": "TIME CLUE",
-    "prompt": "„Die Führung beginnt um Viertel nach drei.“ When does the tour start?",
-    "help": "Choose the answer that fits the sentence.",
+    "prompt": "„Die Führung beginnt um Viertel nach drei.“ Which time matches on a 12-hour clock?",
+    "help": "Choose the minutes past three. The sentence does not specify morning or afternoon.",
     "options": [
       "02:45",
       "03:15",
       "03:45"
     ],
     "answer": "03:15",
-    "explanation": "Viertel nach drei means a quarter past three. Viertel vor drei means a quarter to three."
+    "explanation": "Viertel nach drei means 3:15 on a 12-hour clock. It can mean 03:15 or 15:15 in 24-hour notation, depending on context."
   },
   {
     "id": "garden-favourite",
@@ -705,7 +707,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "magst"
     ],
     "answer": "mag",
-    "explanation": "Ich mag means I like. The form for du is magst; for wir it is mögen."
+    "explanation": "Ich mag means I like. The form for du is magst; for wir it is mögen.",
+    "sentence": "Ich mag diese gelben Blumen."
   },
   {
     "id": "garden-there",
@@ -735,7 +738,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "dem"
     ],
     "answer": "den",
-    "explanation": "Sehen takes a direct object in the accusative. Der Vogel becomes den Vogel."
+    "explanation": "Sehen takes a direct object in the accusative. Der Vogel becomes den Vogel.",
+    "sentence": "Ich sehe den Vogel."
   },
   {
     "id": "garden-weather",
@@ -773,7 +777,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "type": "build",
     "label": "SENTENCE BUILDER",
     "prompt": "Build: “We are going to the garden tomorrow.”",
-    "help": "Tap every word in the right order.",
+    "help": "Start with Wir. Put morgen immediately after gehen, followed by the destination.",
     "options": [
       "in",
       "gehen",
@@ -783,7 +787,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "den"
     ],
     "answer": "Wir gehen morgen in den Garten.",
-    "explanation": "In den Garten expresses movement into the garden, so den is accusative. German can use the present tense for a future plan.",
+    "explanation": "In den Garten expresses movement into the garden, so den is accusative. This exercise practises the order Wir + gehen + morgen + destination. Other word orders are possible in other contexts.",
     "sentence": "Wir gehen morgen in den Garten."
   },
   {
@@ -799,7 +803,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "größte"
     ],
     "answer": "größer",
-    "explanation": "Größer is the comparative of groß. Use als to compare two different things."
+    "explanation": "Größer is the comparative of groß. Use als to compare two different things.",
+    "sentence": "Dieser Baum ist größer als der andere."
   },
   {
     "id": "garden-meeting",
@@ -851,7 +856,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 4,
     "type": "gap",
     "label": "GIVE A REASON",
-    "prompt": "Ich komme später, weil der Bus ___ .",
+    "prompt": "Ich komme später, weil der Bus ___.",
     "help": "Choose the answer that fits the sentence.",
     "options": [
       "Verspätung hat",
@@ -859,7 +864,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "Verspätung haben"
     ],
     "answer": "Verspätung hat",
-    "explanation": "After weil, the conjugated verb goes to the end: weil der Bus Verspätung hat."
+    "explanation": "After weil, the conjugated verb goes to the end: weil der Bus Verspätung hat.",
+    "sentence": "Ich komme später, weil der Bus Verspätung hat."
   },
   {
     "id": "clock-perfect",
@@ -889,7 +895,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "seid"
     ],
     "answer": "sind",
-    "explanation": "Fahren, when it describes travelling to another place, normally forms the Perfekt with sein: wir sind gefahren."
+    "explanation": "Fahren, when it describes travelling to another place, normally forms the Perfekt with sein: wir sind gefahren.",
+    "sentence": "Wir sind mit dem Zug gefahren."
   },
   {
     "id": "clock-appointment",
@@ -912,7 +919,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "type": "build",
     "label": "SENTENCE BUILDER",
     "prompt": "Build: “I have to leave earlier today.”",
-    "help": "Tap every word in the right order.",
+    "help": "Start with Ich. Put heute before früher and the infinitive at the end.",
     "options": [
       "heute",
       "früher",
@@ -937,7 +944,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "den"
     ],
     "answer": "dem",
-    "explanation": "The receiver is in the dative. Das Kind becomes dem Kind. Die Karte is the direct object."
+    "explanation": "The receiver is in the dative. Das Kind becomes dem Kind. Die Karte is the direct object.",
+    "sentence": "Ich gebe dem Kind die Karte."
   },
   {
     "id": "clock-experience",
@@ -967,7 +975,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "bleibe"
     ],
     "answer": "bleiben",
-    "explanation": "After a wenn-clause at the start, the main clause begins with its verb: Wenn es regnet, bleiben wir zu Hause."
+    "explanation": "After a wenn-clause at the start, the main clause begins with its verb: Wenn es regnet, bleiben wir zu Hause.",
+    "sentence": "Wenn es regnet, bleiben wir zu Hause."
   },
   {
     "id": "clock-return",
@@ -1012,7 +1021,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "dass"
     ],
     "answer": "aber",
-    "explanation": "Aber connects contrasting ideas without changing main-clause word order. Weil would require a subordinate clause."
+    "explanation": "Aber connects contrasting ideas without changing main-clause word order. Weil would require a subordinate clause.",
+    "sentence": "Der Weg ist lang, aber die Aussicht ist schön."
   },
   {
     "id": "clock-lost",
@@ -1060,7 +1070,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "bis"
     ],
     "answer": "vor",
-    "explanation": "Vor dem Film means before the film. Vor is followed by the dative in this time expression."
+    "explanation": "Vor dem Film means before the film. Vor is followed by the dative in this time expression.",
+    "sentence": "Wir treffen uns vor dem Film."
   },
   {
     "id": "clock-own",
@@ -1075,14 +1086,15 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "euer"
     ],
     "answer": "ihre",
-    "explanation": "Lena is looking for her bag: ihre Tasche. Seine Tasche means his bag."
+    "explanation": "Lena is looking for her bag: ihre Tasche. Seine Tasche means his bag.",
+    "sentence": "Lena sucht ihre Tasche."
   },
   {
     "id": "clock-review",
     "level": 4,
     "type": "gap",
     "label": "REPORT AN OPINION",
-    "prompt": "Ich finde, dass die Idee gut ___ .",
+    "prompt": "Ich finde, dass die Idee gut ___.",
     "help": "Choose the answer that fits the sentence.",
     "options": [
       "ist",
@@ -1090,7 +1102,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "sind"
     ],
     "answer": "ist",
-    "explanation": "Dass introduces a subordinate clause. Its conjugated verb goes last: dass die Idee gut ist."
+    "explanation": "Dass introduces a subordinate clause. Its conjugated verb goes last: dass die Idee gut ist.",
+    "sentence": "Ich finde, dass die Idee gut ist."
   },
   {
     "id": "clock-closed",
@@ -1120,7 +1133,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "am leichtesten"
     ],
     "answer": "leichter",
-    "explanation": "Leichter is the comparative of leicht. Am leichtesten means easiest, not easier."
+    "explanation": "Leichter is the comparative of leicht. Am leichtesten means easiest, not easier.",
+    "sentence": "Dieses Rätsel ist leichter als das erste."
   },
   {
     "id": "clock-schedule",
@@ -1128,7 +1142,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "type": "build",
     "label": "SENTENCE BUILDER",
     "prompt": "Build: “We will meet in front of the museum.”",
-    "help": "Tap every word in the right order.",
+    "help": "Start with Wir treffen uns, then add the location.",
     "options": [
       "dem",
       "uns",
@@ -1161,7 +1175,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 4,
     "type": "gap",
     "label": "VERB IN TWO PARTS",
-    "prompt": "Der Film fängt um acht Uhr ___ .",
+    "prompt": "Der Film fängt um acht Uhr ___.",
     "help": "Choose the answer that fits the sentence.",
     "options": [
       "an",
@@ -1169,7 +1183,8 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "mit"
     ],
     "answer": "an",
-    "explanation": "Anfangen is separable. In this main clause, fängt is conjugated and an goes at the end."
+    "explanation": "Anfangen is separable. In this main clause, fängt is conjugated and an goes at the end.",
+    "sentence": "Der Film fängt um acht Uhr an."
   },
   {
     "id": "clock-although",
@@ -1222,7 +1237,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "type": "build",
     "label": "CLOCKWORK FINALE",
     "prompt": "Build: “If I have time, I will come along.”",
-    "help": "Tap every word in the right order.",
+    "help": "Start with the Wenn-clause. Put the time condition first, then the main clause.",
     "options": [
       "Zeit",
       "komme",
@@ -1354,7 +1369,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "Wir lernen Deutsch."
     ],
     "answer": "Wir lernen Deutsch.",
-    "explanation": "With wir, use the infinitive form lernen."
+    "explanation": "With wir, lernen keeps the ending -en: wir lernen. This finite verb form looks the same as the infinitive."
   },
   {
     "id": "berlin-5-09",
@@ -1391,7 +1406,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 5,
     "type": "choice",
     "label": "BERLIN / GATE",
-    "prompt": "You did not understand. Ask: “Could you repeat that, please?”",
+    "prompt": "You did not understand. Ask: “Can you repeat that, please?”",
     "help": "Choose the best answer. Read the English explanation after answering.",
     "options": [
       "Können Sie das bitte bezahlen?",
@@ -1436,7 +1451,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 5,
     "type": "choice",
     "label": "BERLIN / GATE",
-    "prompt": "Say: “This is my friend.”",
+    "prompt": "Introduce a male friend: “This is my friend.”",
     "help": "Choose the best answer. Read the English explanation after answering.",
     "options": [
       "Das ist meine Freund.",
@@ -1444,7 +1459,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "Das ist mein Freund."
     ],
     "answer": "Das ist mein Freund.",
-    "explanation": "Freund is masculine and singular: mein Freund, with ist."
+    "explanation": "For a male friend, use mein Freund. For a female friend, use meine Freundin. Das ist introduces one person."
   },
   {
     "id": "berlin-5-15",
@@ -1466,7 +1481,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 6,
     "type": "choice",
     "label": "BERLIN / TOWER",
-    "prompt": "At the TV Tower, „Der Eintritt kostet fünfzehn Euro.“ What is the price?",
+    "prompt": "In this practice example, the TV Tower ticket notice says: „Der Eintritt kostet fünfzehn Euro.“ What is the price?",
     "help": "Choose the best answer. Read the English explanation after answering.",
     "options": [
       "15 euros",
@@ -1556,15 +1571,15 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 6,
     "type": "choice",
     "label": "BERLIN / TOWER",
-    "prompt": "A guide says: „Viertel nach drei.“ Choose the time.",
-    "help": "Choose the best answer. Read the English explanation after answering.",
+    "prompt": "A guide says: „Viertel nach drei.“ Which time matches on a 12-hour clock?",
+    "help": "Choose the minutes past three. Morning or afternoon is not specified.",
     "options": [
       "03:15",
       "03:45",
       "02:45"
     ],
     "answer": "03:15",
-    "explanation": "Viertel nach drei means a quarter past three."
+    "explanation": "Viertel nach drei means 3:15 on a 12-hour clock. Context determines whether that is 03:15 or 15:15 in 24-hour notation."
   },
   {
     "id": "berlin-6-08",
@@ -1980,11 +1995,11 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "help": "Choose the best answer. Read the English explanation after answering.",
     "options": [
       "Wir muss hier warten.",
-      "Wir müssen warten hier.",
+      "Wir müssen hier gewartet.",
       "Wir müssen hier warten."
     ],
     "answer": "Wir müssen hier warten.",
-    "explanation": "With wir, use müssen. The infinitive warten goes at the end."
+    "explanation": "With wir, use müssen. After the modal verb, the main verb must be the infinitive warten, not the past participle gewartet."
   },
   {
     "id": "berlin-8-06",
@@ -2194,7 +2209,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "It makes me leave home."
     ],
     "answer": "It reminds me of my home country.",
-    "explanation": "Jemanden an etwas erinnern means to remind someone of something."
+    "explanation": "Jemanden an etwas erinnern means to remind someone of something. Heimat can mean your home country, home region or the place where you feel you belong."
   },
   {
     "id": "berlin-9-05",
@@ -2396,7 +2411,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
     "level": 10,
     "type": "choice",
     "label": "BERLIN CITY CHALLENGE",
-    "prompt": "Read: „Zwei Karten kosten zusammen dreißig Euro.“ What does one cost?",
+    "prompt": "Read: „Zwei gleich teure Karten kosten zusammen dreißig Euro.“ What does one ticket cost?",
     "help": "Choose the best answer. Read the English explanation after answering.",
     "options": [
       "Sechzig Euro.",
@@ -2404,7 +2419,7 @@ window.DEUTSCH_QUEST_QUESTIONS = [
       "Drei Euro."
     ],
     "answer": "Fünfzehn Euro.",
-    "explanation": "Thirty euros divided by two is fifteen euros."
+    "explanation": "Gleich teuer means costing the same. Two equally priced tickets total thirty euros, so each costs fifteen euros."
   },
   {
     "id": "berlin-10-04",
