@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#131d35"><meta name="robots" content="noindex,nofollow">
 <title>Deutsch Quest · The Lantern Station</title>
-<link rel="stylesheet" href="game.css"><link rel="stylesheet" href="mobile.css?v=berlin-1"><link rel="stylesheet" href="berlin.css?v=1"><link rel="icon" type="image/svg+xml" href="quest-mark.svg">
+<link rel="stylesheet" href="game.css"><link rel="stylesheet" href="mobile.css?v=berlin-1"><link rel="stylesheet" href="berlin.css?v=2"><link rel="icon" type="image/svg+xml" href="quest-mark.svg">
 <script defer src="cloud-config.js"></script>
 <script defer src="questions-berlin.js?v=1"></script>
 <script defer src="chapters-berlin.js?v=1"></script>
-<script defer src="berlin-city.js?v=1"></script>
-<script defer src="game-berlin.js?v=1"></script>
+<script defer src="berlin-city.js?v=2"></script>
+<script defer src="game-berlin.js?v=2"></script>
 <script defer src="cloud.js"></script>
 </head>
 <body>
@@ -64,5 +64,3 @@
 <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title"><button type="button" class="dialog-close" id="close-account" aria-label="Close player account">×</button><span class="eyebrow">YOUR JOURNEY / YOUR IDENTITY</span><h2 id="account-title">Your German adventure.</h2><div id="signin-view"><p>Sign in with Google to keep your journey with you on phone and desktop. Other players see your chosen username, not your email.</p><button type="button" class="primary google-signin" id="google-signin" disabled>Continue with Google</button><p class="cloud-message" id="cloud-setup-note">Cloud connection is awaiting setup. You can keep playing locally.</p></div><form id="profile-form" hidden><p>Choose a username and a small companion for your journey.</p><label for="username">Username</label><input id="username" name="username" type="text" minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" autocomplete="nickname" required><small>3–20 lowercase letters, numbers or underscores.</small><label>Choose your avatar</label><div class="avatar-options" role="group" aria-label="Choose avatar"><button type="button" data-avatar="star" aria-label="Star avatar" aria-pressed="true">✦</button><button type="button" data-avatar="fox" aria-label="Fox avatar" aria-pressed="false">🦊</button><button type="button" data-avatar="owl" aria-label="Owl avatar" aria-pressed="false">🦉</button><button type="button" data-avatar="leaf" aria-label="Leaf avatar" aria-pressed="false">🌿</button><button type="button" data-avatar="rocket" aria-label="Rocket avatar" aria-pressed="false">🚀</button><button type="button" data-avatar="compass" aria-label="Compass avatar" aria-pressed="false">🧭</button></div><label class="import-choice"><input type="checkbox" id="import-guest">Use this device’s current local progress for my new account.</label><button type="submit" class="primary" id="save-profile">Save my player →</button></form><div id="signedin-view" hidden><p class="account-profile-name" id="account-profile-name"></p><p>Progress is saved privately to this account. Sign in with the same Google account on another device to continue.</p><button type="button" class="secondary" id="edit-profile">Edit username &amp; avatar</button> <button type="button" class="secondary" id="signout">Sign out</button></div><div class="sync-conflict" id="sync-conflict" hidden><p>Another device has a newer cloud save. Load it before continuing cloud sync. Your unsynced local round is retained on this device until you choose.</p><button type="button" class="secondary" id="load-cloud">Load latest cloud save</button></div><p class="cloud-message" id="account-message" role="status"></p><p class="account-note">Google handles sign-in. This game does not request access to your Gmail inbox.</p></dialog>
 <noscript><p class="noscript">This playable sample needs JavaScript to check answers and track the round.</p></noscript>
 </body></html>
-
-
