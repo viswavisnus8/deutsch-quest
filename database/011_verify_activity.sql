@@ -1,0 +1,22 @@
+begin;
+do $$ declare s uuid:=gen_random_uuid(); e uuid:=gen_random_uuid(); ignored boolean; rejected boolean:=false; before_progress bigint; begin
+ select count(*) into before_progress from public.quest_progress;
+ assert not has_table_privilege('anon','public.quest_activity_events','select');
+ assert not has_table_privilege('authenticated','public.quest_activity_events','select');
+ assert not has_table_privilege('anon','public.quest_activity_events','insert');
+ assert not has_table_privilege('authenticated','public.quest_usage_daily','select');
+ assert has_function_privilege('anon','public.record_quest_activity(uuid,uuid,text,integer)','execute');
+ assert public.record_quest_activity(e,s,'play_started',0);
+ assert not public.record_quest_activity(e,s,'play_started',0),'Retry deduplicated';
+ assert not public.record_quest_activity(gen_random_uuid(),s,'play_started',0),'Session start deduplicated';
+ assert public.record_quest_activity(gen_random_uuid(),s,'lesson_started',5);
+ assert public.record_quest_activity(gen_random_uuid(),s,'lesson_completed',5);
+ assert (select count(*) from public.quest_activity_events where session_id=s)=3;
+ assert exists(select 1 from public.quest_usage_daily where day=(now() at time zone 'Europe/Berlin')::date and active_play_sessions>=1 and perfect_lesson_completions>=1);
+ begin perform public.record_quest_activity(gen_random_uuid(),s,'email',0);exception when others then if SQLERRM='INVALID_ACTIVITY' then rejected:=true;else raise;end if;end;assert rejected;
+ rejected:=false;begin perform public.record_quest_activity(gen_random_uuid(),gen_random_uuid(),'lesson_completed',16);exception when others then if SQLERRM='SESSION_REQUIRED' then rejected:=true;else raise;end if;end;assert rejected;
+ rejected:=false;begin perform public.record_quest_activity(gen_random_uuid(),s,'lesson_started',17);exception when others then if SQLERRM='INVALID_ACTIVITY' then rejected:=true;else raise;end if;end;assert rejected;
+ assert (select count(*) from public.quest_progress)=before_progress,'Player records unchanged';
+ raise notice 'PASS: aggregate usage, retry deduplication, validation, private reporting, unchanged player records';
+end $$;
+rollback;
