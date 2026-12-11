@@ -248,11 +248,11 @@ begin
         proofs := proofs || jsonb_build_object(chapter::text,jsonb_build_object('ids',ids,'answers',checked_answers));
       end if;
     end if;
-    if chapter>1 and (rounds ? (chapter::text) or proofs ? (chapter::text) or chapter_best>0) and (best->>((chapter-1)::text))::integer<>case when chapter<=5 then 5*chapter else 15 end then raise exception 'LEVEL_LOCKED'; end if;
+    if chapter>1 and (rounds ? (chapter::text) or proofs ? (chapter::text) or chapter_best>0) and (best->>((chapter-1)::text))::integer<>(case when chapter<=5 then 5*chapter else 15 end) then raise exception 'LEVEL_LOCKED'; end if;
     best := best || jsonb_build_object(chapter::text,chapter_best);
   end loop;
   if not (rounds ? (selected_level::text)) then raise exception 'MISSING_CURRENT_ROUND'; end if;
-  if selected_level>1 and (best->>((selected_level-1)::text))::integer<>case when selected_level<=5 then 5*selected_level else 15 end then raise exception 'LEVEL_LOCKED'; end if;
+  if selected_level>1 and (best->>((selected_level-1)::text))::integer<>(case when selected_level<=5 then 5*selected_level else 15 end) then raise exception 'LEVEL_LOCKED'; end if;
   return jsonb_build_object('version',2,'level',selected_level,'best',best,'proofs',proofs,'rounds',rounds);
 end;
 $$;
