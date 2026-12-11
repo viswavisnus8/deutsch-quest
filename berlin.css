@@ -1,0 +1,25 @@
+/* Berlin extends the journey; the four original chapter illustrations are unchanged. */
+#berlin-scene .bq-stone,#berlin-map-expanded .bq-stone{fill:#48616d;transition:fill .8s}
+#berlin-scene .bq-roof,#berlin-map-expanded .bq-roof{fill:#527784;transition:fill .8s}
+#berlin-scene .bq-plinth,#berlin-map-expanded .bq-plinth{fill:#526570}
+#berlin-scene .bq-light,#berlin-map-expanded .bq-light{fill:#2e424e;transition:fill .8s}
+#berlin-scene .bq-aura,#berlin-map-expanded .bq-aura{opacity:0;transition:opacity 1s}
+#berlin-scene .bq-mural,#berlin-map-expanded .bq-mural{stroke:#587e85;transition:stroke .8s}
+#berlin-scene .is-lit .bq-stone,#berlin-map-expanded .is-lit .bq-stone{fill:#c3bba2}
+#berlin-scene .is-lit .bq-roof,#berlin-map-expanded .is-lit .bq-roof{fill:#83bab0}
+#berlin-scene .is-lit .bq-plinth,#berlin-map-expanded .is-lit .bq-plinth{fill:#9c9c89}
+#berlin-scene .is-lit .bq-light,#berlin-map-expanded .is-lit .bq-light{fill:#ffe1a0;filter:drop-shadow(0 0 5px #ffce78)}
+#berlin-scene .is-lit .bq-aura,#berlin-map-expanded .is-lit .bq-aura{opacity:1}
+#berlin-scene .is-lit .bq-mural,#berlin-map-expanded .is-lit .bq-mural{stroke:#a2e8d3}
+#berlin-scene .is-current .bq-roof{fill:#83aaa9}
+#berlin-scene #bq-lit-route{transition:stroke-dasharray 1s}
+.chapter-node[data-quest-level="5"],.chapter-node[data-quest-level="6"],.chapter-node[data-quest-level="7"],.chapter-node[data-quest-level="8"],.chapter-node[data-quest-level="9"],.chapter-node[data-quest-level="10"]{display:none}
+.journey-picker{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:#afc8d0;font-size:12px}
+.journey-picker select{min-width:0;width:100%;font:inherit;color:#e8f2ed;background:#20374a;border:1px solid #536e7b;border-radius:8px;padding:9px}
+.berlin-map-button{margin-left:auto;white-space:nowrap}
+#berlin-map-dialog{max-width:900px;background:#142238;color:#eef4f1;max-height:90dvh;overflow:auto}
+#berlin-map-dialog p{color:#bfd0d6}#berlin-map-dialog .city-scene{width:100%;height:auto;border-radius:14px}
+body[data-chapter="5"] .world-panel,body[data-chapter="6"] .world-panel,body[data-chapter="7"] .world-panel,body[data-chapter="8"] .world-panel,body[data-chapter="9"] .world-panel,body[data-chapter="10"] .world-panel{background:#142b3c}
+@media(max-width:740px){.chapter-route .chapter-node{display:none}.chapter-route{display:block;padding:3px 0 5px}.journey-picker{font-size:11px;gap:8px}.journey-picker select{padding:5px 7px;min-height:32px}.world-top:has(.berlin-map-button:not([hidden])){display:flex;position:absolute;right:7px;top:4px;padding:0;background:none}.world-top:has(.berlin-map-button:not([hidden]))>span{display:none}.world-panel{position:relative}.berlin-map-button{font-size:10px;padding:4px}.world-top:has(.berlin-map-button:not([hidden]))+.city-scene{margin-top:0}body[data-chapter="5"] .world-caption,body[data-chapter="6"] .world-caption,body[data-chapter="7"] .world-caption,body[data-chapter="8"] .world-caption,body[data-chapter="9"] .world-caption,body[data-chapter="10"] .world-caption{padding-right:115px}.route span{min-width:0}#berlin-map-dialog{padding:20px}#berlin-map-dialog h2{font-size:25px}}
+@media(max-width:740px) and (max-height:700px){.berlin-map-button{display:none}.journey-picker select{min-height:29px}body[data-chapter] .world-caption{padding-right:0}}
+@media(prefers-reduced-motion:reduce){#berlin-scene *,#berlin-map-expanded *{transition:none!important}}
