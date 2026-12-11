@@ -52,3 +52,17 @@
   .game-layout{gap:7px}.play-panel{padding:13px 15px}.play-panel h2{font-size:21px;margin-top:11px}.question-actions{bottom:-13px}.answer-feedback p{font-size:14px}footer>span{display:none}footer{justify-content:flex-end;min-height:23px}
 }
 @media(max-width:740px) and (max-height:540px){.world-panel{display:none}.game-layout{grid-template-rows:minmax(0,1fr)}footer{display:none}.chapter-heading{margin:5px 0}.play-panel h2{font-size:20px}}
+
+/* Finish the mobile answer card as a compact, self-contained ticket. */
+@media(max-width:740px){
+  .brand-name strong{color:#eff3f4}.brand-name{display:inline-flex;gap:4px}
+  .play-panel{align-self:start;width:100%;max-height:100%}
+  #question-screen{min-height:0}
+  .answer-feedback{flex:none;margin:13px 0 0;padding:15px;border:1px solid #c9dcca;border-left:3px solid #689e88;border-radius:11px}
+  .answer-feedback p{font-size:16px;line-height:1.5}.answer-feedback p:last-child{font-size:15px}
+  .question-actions{position:sticky;bottom:0;min-height:0;margin-top:16px;padding:0;border-top:0;display:block;background:var(--paper)}
+  .question-actions>span{display:none}.question-actions .primary{width:100%;min-height:48px;font-size:16px;line-height:1.25;border-radius:11px;padding:12px 16px}
+  footer>span{display:none}footer{justify-content:flex-end;padding:5px 0 0;min-height:31px}
+  footer .quiet{font-size:11px;line-height:1.2;min-height:26px;padding:4px 10px;border:1px solid #ffffff22;border-radius:8px;text-decoration:none}
+}
+@media(max-width:740px) and (max-height:540px){footer{display:none}}
