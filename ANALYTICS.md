@@ -7,8 +7,9 @@ Play counts are in the existing Deutsch Quest Supabase project. Open Table Edito
 - quest_usage_overview: total play sessions, lesson starts and perfect lesson completions.
 - quest_usage_daily: daily counts in Europe/Berlin time.
 - quest_usage_by_level: sessions starting and completing each lesson by day.
+- quest_registered_history: existing registered player profiles, players with saved answers and saved perfect-lesson results, including saves from before analytics was installed. This is a snapshot of signed-in saves, not earlier guest visits or a complete event history.
 
-Direct owner dashboard: https://supabase.com/dashboard/project/hviadpxtibxpdwczgejh/editor
+Direct owner dashboard: https://supabase.com/dashboard/project/hviadpxtibxpdwczgejh/editor/17802?schema=public
 
 These reports are not publicly readable. No new subscription or external workflow is required.
 
@@ -21,5 +22,9 @@ Only random event/session IDs, event kind, lesson number and a server timestamp 
 DNT and Global Privacy Control disable both game trackers. Ad blockers, privacy preferences and offline use may reduce counts. Collection starts when deployed; earlier visits/play are not reconstructed. The activity queue is memory-only and bounded to three network attempts per event; telemetry never blocks gameplay or cloud saving.
 
 Migration cloud/010_activity.sql creates owner-only reports and a narrow anonymous write function. cloud/011_verify_activity.sql tests idempotency, field validation and reporting permissions using rolled-back synthetic records. It does not alter player profiles or progress.
+
+cloud/012_registered_history.sql provides the separate historical snapshot. On 11 December 2026 it showed one registered player profile, one player with saved answers and one perfect lesson result. Anonymous visitors who never signed in cannot be reconstructed from these records.
+
+Installation checks passed: both tracker loaders and the Cloudflare beacon were present on the live game; the public play RPC correctly rejected a deliberately invalid payload without adding a fake session. The first requested phone play had not reached the reporting endpoint at the time of checking. A fresh, versioned game link was requested to distinguish a cached page from privacy/browser blocking; do not treat that test as a verified recorded session until a real row appears.
 
 Test: node test-activity.cjs. Rebuilds must preserve analytics.js and activity.js in index.html; use add-analytics.cjs after build-frankfurt.cjs if regenerating the entrypoint.
