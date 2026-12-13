@@ -19,7 +19,7 @@ r.onstop=()=>{tracks(acquired);if(token!==epoch)return;clearTimeout(timer);recor
 try{r.start();say('Recording… Say “die Brille” or “Ich trage eine Brille.” Stops after 8 seconds.');timer=setTimeout(()=>{if(token===epoch)finish();},8000);}catch(_){cancel();say('Recording could not start. Please try again.');}}
 record.addEventListener('click',start);stop.addEventListener('click',()=>{if(recorder)finish();else{cancel(false);say('Recording cancelled.');}});
 dialog.addEventListener('close',()=>{cancel();say('');});dialog.addEventListener('cancel',()=>cancel());$('vocab-repeat').addEventListener('click',()=>{cancel();say('');});
-document.addEventListener('quest-stop-recording',()=>cancel(false));document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();say('Recording cleared when you left the page.');}});window.addEventListener('pagehide',()=>cancel());
+document.addEventListener('quest-stop-recording',()=>cancel(false));document.addEventListener('quest-clear-recording',()=>{cancel();say('');});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();say('Recording cleared when you left the page.');}});window.addEventListener('pagehide',()=>cancel());
 record.disabled=!supported;if(!supported)say('Local recording is unavailable in this browser. You can still listen and repeat aloud.');
 })();
 
