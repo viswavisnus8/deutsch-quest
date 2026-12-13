@@ -6,6 +6,15 @@
   const configured=/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(config.supabaseUrl||'')&&Boolean(config.supabasePublishableKey)&&/^https?:$/.test(location.protocol);
   function status(text,error=false){$('cloud-status').textContent=text;$('cloud-status').dataset.error=String(error);}
   function message(text,error=false){$('account-message').textContent=text;$('account-message').dataset.error=String(error);}
+  function normalizeUsername(value){return String(value).trim().toLowerCase().replace(/ß/g,'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[ .\-]+/g,'_');}
+  function usernameHint(){
+    const hint=$('username-hint');if(!hint)return;
+    const raw=$('username').value, name=normalizeUsername(raw);
+    hint.textContent=!raw.trim()?'Use 3–20 letters, numbers or underscores. Capitals and spaces are welcome.':
+      /^[a-z0-9_]{3,20}$/.test(name)?'Your player name will be: '+name:
+      'Use 3–20 letters, numbers or underscores. Spaces, dots and hyphens become underscores; do not enter an email.';
+    $('username').setAttribute('aria-invalid',String(Boolean(raw.trim())&&!/^[a-z0-9_]{3,20}$/.test(name)));
+  }
   function outboxKey(){return 'deutsch-quest-outbox-v1:'+user.id;}
   function readOutbox(){try{return JSON.parse(localStorage.getItem(outboxKey())||'null');}catch(_){return null;}}
   function writeOutbox(){if(!user)return;try{localStorage.setItem(outboxKey(),JSON.stringify({revision,data:window.questGame.getProgress()}));}catch(_){status('Cloud retry pending · browser storage unavailable',true);}}
@@ -58,6 +67,7 @@
   $('open-account').addEventListener('click',()=>{message('');showIdentity();dialog.showModal();});
   $('close-account').addEventListener('click',()=>dialog.close());
   for(const button of document.querySelectorAll('[data-avatar]'))button.addEventListener('click',()=>setAvatar(button.dataset.avatar));
+  $('username').addEventListener('input',usernameHint);
   $('google-signin').addEventListener('click',async()=>{
     if(!client)return;$('google-signin').disabled=true;message('Opening Google sign-in…');
     try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,scopes:'openid email profile'}});if(error)throw error;}
@@ -65,8 +75,9 @@
   });
   $('profile-form').addEventListener('submit',async event=>{
     event.preventDefault();if(!user||!client)return;
-    const username=$('username').value.trim().toLowerCase();
-    if(!/^[a-z0-9_]{3,20}$/.test(username)){message('Use 3–20 lowercase letters, numbers or underscores.',true);return;}
+    const username=normalizeUsername($('username').value);
+    if(!/^[a-z0-9_]{3,20}$/.test(username)){usernameHint();message('Choose a player name with 3–20 letters, numbers or underscores. For example: Irfan Asif → irfan_asif.',true);$('username').focus();return;}
+    $('username').value=username;usernameHint();
     const firstProfile=!profile;$('save-profile').disabled=true;message('Saving your player…');
     try{
       const {data,error}=await client.from('quest_profiles').upsert({user_id:user.id,username,avatar},{onConflict:'user_id'}).select('username,avatar').single();
@@ -79,7 +90,7 @@
     }catch(error){message(error.message==='USERNAME_TAKEN'?'That username is already taken. Try another.':'Could not save your player. Please try again.',true);}
     finally{$('save-profile').disabled=false;}
   });
-  $('edit-profile').addEventListener('click',()=>{$('username').value=profile.username;setAvatar(profile.avatar);$('profile-form').hidden=false;$('signedin-view').hidden=true;document.querySelector('.import-choice').hidden=true;});
+  $('edit-profile').addEventListener('click',()=>{$('username').value=profile.username;usernameHint();setAvatar(profile.avatar);$('profile-form').hidden=false;$('signedin-view').hidden=true;document.querySelector('.import-choice').hidden=true;});
   $('signout').addEventListener('click',async()=>{
     if(dirty||busy){message('Your latest move is not confirmed in the cloud yet. Let it finish saving before signing out.',true);flush();return;}
     const {error}=await client.auth.signOut();if(error)message('Sign-out did not finish. Please try again.',true);
@@ -94,7 +105,7 @@
     try{
       const {data,error}=await client.from('quest_profiles').select('username,avatar').eq('user_id',user.id).maybeSingle();if(error)throw error;if(token!==generation)return;
       profile=data;showIdentity();
-      if(!profile){$('import-guest').checked=false;$('username').value='';setAvatar('star');document.querySelector('.import-choice').hidden=false;status('Choose your player name to start cloud saving');if(!dialog.open)dialog.showModal();}
+      if(!profile){$('import-guest').checked=true;$('username').value='';usernameHint();setAvatar('star');document.querySelector('.import-choice').hidden=false;status('Choose your player name to start cloud saving');if(!dialog.open)dialog.showModal();}
       else await loadLatest();
     }catch(_){if(token===generation){status('Cloud connection needs attention · local progress is safe',true);message('Could not restore your account. Check your connection and reload.',true);showIdentity();}}
   }
