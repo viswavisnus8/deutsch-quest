@@ -91,7 +91,7 @@
   $('next').addEventListener('click',()=>{if(!state.answers[state.ids[state.index]])return;state.index++;state.words=[];save();render();(state.index===total(progress.level)?$('result-heading'):$('question-heading')).focus({preventScroll:true});});
   function newRound(){state=fresh(state.attempt+1,progress.level);save();render();$('question-heading').focus({preventScroll:true});}
   $('retry').addEventListener('click',newRound);
-  $('restart').addEventListener('click',()=>{if(confirm('Start a fresh sample round? Your current round will be replaced. Any unlocked chapter stays unlocked.'))newRound();});
+  $('restart').addEventListener('click',()=>{if(confirm('Restart this lesson? Your current round will start again. Unlocked lessons and earned coins are kept.'))newRound();});
   function switchLevel(level){if(!chapters[level]||(level>1&&progress.best[level-1]!==total(level-1)))return;save();progress.level=level;state=progress.rounds[level]||fresh(0,level);save();render();}
   document.querySelectorAll('[data-quest-level]').forEach(button=>button.addEventListener('click',()=>switchLevel(Number(button.dataset.questLevel))));
   $('journey-select').addEventListener('change',event=>switchLevel(Number(event.target.value)));

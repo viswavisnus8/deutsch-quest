@@ -21,6 +21,7 @@
   function clearOutbox(){try{localStorage.removeItem(outboxKey());}catch(_){/* Saving can still work without local storage. */}}
   function setAvatar(value){avatar=avatars[value]?value:'star';for(const button of document.querySelectorAll('[data-avatar]'))button.setAttribute('aria-pressed',String(button.dataset.avatar===avatar));}
   function showIdentity(){
+    dispatchEvent(new Event('quest-identity'));
     $('signin-view').hidden=Boolean(user);$('profile-form').hidden=!user||Boolean(profile);$('signedin-view').hidden=!profile;
     $('player-avatar').textContent=profile?avatars[profile.avatar]:'✦';$('player-name').textContent=profile?profile.username:'Player account';
     $('account-profile-name').textContent=profile?avatars[profile.avatar]+' '+profile.username:'';
@@ -56,6 +57,7 @@
           return;
         }
         revision=result.revision;
+        dispatchEvent(new Event('quest-cloud-saved'));
         if(dirty)writeOutbox();else clearOutbox();
         status(dirty?'Saving your latest move…':'Journey saved to your account');
       }
@@ -120,5 +122,7 @@
       const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session)await sessionChanged(data.session);
     }catch(_){$('google-signin').disabled=true;status('Cloud sign-in unavailable · local play still works',true);$('cloud-setup-note').textContent='Cloud sign-in could not load. Please check the connection and try again.';}
   }
+  window.questRewardsCloud={state:()=>({signedIn:Boolean(user&&profile)}),rpc:(name,args)=>{if(!user||!profile||!['quest_rewards','set_quest_leaderboard'].includes(name))return Promise.resolve({error:{message:'SIGN_IN_REQUIRED'}});return client.rpc(name,args);}};
   init();
 })();
+
