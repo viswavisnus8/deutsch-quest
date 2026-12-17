@@ -101,10 +101,10 @@
   }
   $('check-sentence').addEventListener('click',()=>{const q=byId[state.ids[state.index]];if(q?.type==='build'&&state.words.length===q.options.length)choose(state.words.map(i=>q.options[i]).join(' '));});
   $('next').addEventListener('click',()=>{if(!state.answers[state.ids[state.index]])return;state.index++;state.words=[];save();render();(state.index===total(progress.level)?$('result-heading'):$('question-heading')).focus({preventScroll:true});});
-  function newRound(){state=fresh(state.attempt+1,progress.level);save();render();$('question-heading').focus({preventScroll:true});}
+  function newRound(){if(answering)return;state=fresh(state.attempt+1,progress.level);save();render();$('question-heading').focus({preventScroll:true});}
   $('retry').addEventListener('click',newRound);
   $('restart').addEventListener('click',()=>{if(confirm('Restart this lesson? Your current round will start again. Unlocked lessons and earned coins are kept.'))newRound();});
-  function switchLevel(level){if(!chapters[level]||(level>1&&progress.best[level-1]!==total(level-1)))return;save();progress.level=level;state=progress.rounds[level]||fresh(0,level);save();render();}
+  function switchLevel(level){if(answering||!chapters[level]||(level>1&&progress.best[level-1]!==total(level-1)))return;save();progress.level=level;state=progress.rounds[level]||fresh(0,level);save();render();}
   document.querySelectorAll('[data-quest-level]').forEach(button=>button.addEventListener('click',()=>switchLevel(Number(button.dataset.questLevel))));
   $('journey-select').addEventListener('change',event=>switchLevel(Number(event.target.value)));
   $('preview-next').addEventListener('click',()=>{if(progress.best[progress.level]!==total(progress.level))return;if(progress.level<lastLevel)switchLevel(progress.level+1);else $('next-chapter').showModal();});
