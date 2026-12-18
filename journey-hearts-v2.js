@@ -59,7 +59,8 @@
     answering=true;document.querySelectorAll('#answer-area button,#check-sentence').forEach(b=>b.disabled=true);
     try{if(window.questHearts&&!await window.questHearts.beforeAnswer(q,level,state.attempt,given))return;
       if(round!==state||level!==progress.level)return;
-      state.answers[q.id]={given,correct:given===q.answer};state.words=[];save();
+      state.answers[q.id]={given,correct:given===q.answer};state.words=[];
+      dispatchEvent(new CustomEvent('quest-gameplay',{detail:{kind:'answer',level}}));save();
     }finally{answering=false;render();}
   }
   function render(){
@@ -102,7 +103,7 @@
     $('review-list').replaceChildren(...state.ids.filter(id=>!state.answers[id]?.correct).map(id=>{const q=byId[id],details=document.createElement('details'),summary=document.createElement('summary'),answer=document.createElement('p'),explanation=document.createElement('p');summary.textContent=q.prompt;answer.textContent=q.sentence||q.answer;explanation.textContent=q.explanation;details.append(summary,answer,explanation);return details;}));
   }
   $('check-sentence').addEventListener('click',()=>{const q=byId[state.ids[state.index]];if(q?.type==='build'&&state.words.length===q.options.length)choose(state.words.map(i=>q.options[i]).join(' '));});
-  $('next').addEventListener('click',()=>{if(!state.answers[state.ids[state.index]])return;state.index++;state.words=[];save();render();(state.index===total(progress.level)?$('result-heading'):$('question-heading')).focus({preventScroll:true});});
+  $('next').addEventListener('click',()=>{if(!state.answers[state.ids[state.index]])return;state.index++;state.words=[];if(state.index===total(progress.level))dispatchEvent(new CustomEvent('quest-gameplay',{detail:{kind:'finished',level:progress.level,perfect:state.ids.every(id=>state.answers[id]?.correct===true)}}));save();render();(state.index===total(progress.level)?$('result-heading'):$('question-heading')).focus({preventScroll:true});});
   function newRound(){if(answering)return;state=fresh(state.attempt+1,progress.level);save();render();$('question-heading').focus({preventScroll:true});}
   $('retry').addEventListener('click',newRound);
   $('restart').addEventListener('click',()=>{if(confirm('Restart this lesson? Your current round will start again. Unlocked lessons and earned coins are kept.'))newRound();});
@@ -114,3 +115,5 @@
   $('close-preview').addEventListener('click',()=>$('next-chapter').close());
   save();render();
 })();
+
+
