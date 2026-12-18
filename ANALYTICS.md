@@ -1,35 +1,23 @@
-# Deutsch Quest usage statistics
+# Deutsch Quest learning reports
 
-Cloudflare Web Analytics uses the existing viswavisnus.com site token. In Cloudflare, open Web Analytics, choose viswavisnus.com, and filter the page path to /deutsch-quest/. This counts visits/page views; it does not report custom gameplay events.
+## Current tracking (v3, 18 December 2026)
+Owner dashboard: https://supabase.com/dashboard/project/hviadpxtibxpdwczgejh/editor
 
-Play counts are in the existing Deutsch Quest Supabase project. Open Table Editor and select:
+Read these private views in Supabase:
+- quest_player_overview: unique players, signed-in players, guest browsers, lesson attempts, finishes, passes, perfect attempts, practice attempts, players finishing lessons.
+- quest_player_daily: daily active players and sessions in Europe/Berlin time. Finishes recorded on a day are distinct attempts with a finish event that day; do not sum daily uniques to obtain all-time uniques.
+- quest_player_levels: unique players and attempt/completion counts by level.
+- quest_play_attempts: one row per player/round/mode, including its first and latest recorded play.
 
-- quest_usage_overview: total play sessions, lesson starts and perfect lesson completions.
-- quest_usage_daily: daily counts in Europe/Berlin time.
-- quest_usage_by_level: sessions starting and completing each lesson by day.
-- quest_registered_history: existing registered player profiles, players with saved answers and saved perfect-lesson results, including saves from before analytics was installed. This is a snapshot of signed-in saves, not earlier guest visits or a complete event history.
+### What the numbers mean
+Playing starts with an accepted answer, not a page view, word-tile click, account sign-in or loaded save. Finishing means all 15 questions answered; passing means the lesson qualified under the shared-hearts rules. Practice can finish but does not pass/unlock. An imperfect pass is distinct from a perfect result.
+Restarting changes the round signature and counts as a new attempt. Resuming that round, revisiting results, duplicate delivery and the same signed-in round on another device do not inflate the attempt count. Completing the last answer records completion without requiring Next.
+Signed-in accounts are verified by the existing Supabase session; the browser cannot submit another account ID as analytics identity. Guest identifiers are random first-party browser IDs saved in local storage. Guest activity links to the first account subsequently playing on that browser. Sign-out/account switching rotates the guest ID; account backlogs send only under that same account. Unique guests are browsers, not guaranteed people: shared browsers, cleared storage and guest use across devices limit this metric.
+Pending activity survives reloads and closed tabs for up to 30 days, retries with backoff and uses event UUIDs for idempotency. This is still best-effort: DNT/GPC, blockers, unavailable browser storage and never reconnecting can prevent collection. No email/name/answer text/audio/fingerprint is collected. Counts are learning telemetry, not independently verified exam results.
 
-Direct owner dashboard: https://supabase.com/dashboard/project/hviadpxtibxpdwczgejh/editor/17802?schema=public
+### Historical records
+quest_usage_overview, quest_usage_daily, quest_usage_by_level and quest_registered_history retain the earlier anonymous session totals and saved-progress snapshot. Do not add them to v3 or infer unique past people from them. Missing historical guest identity cannot be reconstructed. The two registered players with saved answers remain a separate historical snapshot.
+Cloudflare visits filtered to /deutsch-quest are not players and should never be added to gameplay totals.
 
-These reports are not publicly readable. No new subscription or external workflow is required.
-
-## Meaning of the counts
-
-A play session starts with the first real interaction with an answer, word tile, Check or Next button. Opening the page, signing in, previewing a city map and restoring old progress do not count as playing. Each lesson start and perfect completion is counted once per page session. Guests and signed-in players use the same anonymous counting path. The session ID exists only in memory; reloading or using another device starts a different session. Therefore these are play sessions, not exact unique people.
-
-Only random event/session IDs, event kind, lesson number and a server timestamp are stored. The collector sends no email, username, account ID, answer text or saved-progress payload. Network providers necessarily receive technical request information under their policies. The reports do not expose individual player histories or identities.
-
-DNT and Global Privacy Control disable both game trackers. Ad blockers, privacy preferences and offline use may reduce counts. Collection starts when deployed; earlier visits/play are not reconstructed. The activity queue is memory-only. After three failed attempts it pauses, retains the pending events and resumes on reconnection or page visibility/lifecycle changes. Telemetry never blocks gameplay or cloud saving.
-
-Migration cloud/010_activity.sql creates owner-only reports and a narrow anonymous write function. cloud/011_verify_activity.sql tests idempotency, field validation and reporting permissions using rolled-back synthetic records. It does not alter player profiles or progress.
-
-cloud/012_registered_history.sql provides the separate historical snapshot. On 11 December 2026 it showed one registered player profile, one player with saved answers and one perfect lesson result. Anonymous visitors who never signed in cannot be reconstructed from these records.
-
-Installation checks passed: both tracker loaders and the Cloudflare beacon were present on the live game; the public play RPC correctly rejected a deliberately invalid payload without adding a fake session. The first requested phone play had not reached the reporting endpoint at the time of checking. A fresh, versioned game link was requested to distinguish a cached page from privacy/browser blocking; do not treat that test as a verified recorded session until a real row appears.
-
-Test: node test-activity.cjs. Rebuilds must preserve analytics.js and activity.js in index.html; use add-analytics.cjs after build-frankfurt.cjs if regenerating the entrypoint.
-## Activity repair — 18 December 2026
-
-The collector now accepts every supported level in the private canonical question bank (currently 34). `lesson_finishes` counts finished attempts, including practice and imperfect results; perfect completions remain a separate counter. Legacy perfect events count once as finishes. Minimal explicit gameplay signals cover practice even when progress saving is paused. DNT/GPC exclusions and owner-only reports remain unchanged; no identities or answers are added to analytics.
-
-The registered snapshot now distinguishes saved completed lessons from saved perfect lessons (12 completed / 11 perfect at repair time). Earlier unrecorded guest sessions cannot be reconstructed. Tests used rollback-only synthetic events, and the existing 30 recorded play sessions were preserved. See the local ACTIVITY-REPAIR.md for verification and limits.
+### Verification
+Local test-tracking-v3.cjs covers last-answer finishes, deduped results, replay, practice, reload/offline recovery, matching-account retries and privacy opt-out. Database verify-v3.sql checks guest/account linking, cross-device attempt deduplication, repeated delivery, invalid levels and report permissions inside a rolled-back transaction. Synthetic tests are not retained in live statistics.
