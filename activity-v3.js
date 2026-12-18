@@ -21,7 +21,7 @@
  function save(scope,rows){memory.set(bucket(scope),rows);write('queue:'+bucket(scope),rows);}
  async function send(rows,scope){
    if(scope){const a=identity();if(!a.ready||a.userId!==scope)throw Error('Identity changed');
-     const r=await window.questActivityCloud.record(rows,scope);if(r.error)throw r.error;return;}
+     let timer;try{const r=await Promise.race([window.questActivityCloud.record(rows,scope),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Activity timeout')),10000);})]);if(r.error)throw r.error;return;}finally{clearTimeout(timer);}}
    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),10000);
    try{const r=await fetch(c.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/record_quest_activity_v3',{
      method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
