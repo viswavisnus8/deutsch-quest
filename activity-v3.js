@@ -65,6 +65,7 @@
    if(lastUser&&lastUser!==next){browser=uuid();write('browser',browser);}
    lastUser=next;resume();
  });
+ addEventListener('quest-activity-ready',resume);
  addEventListener('online',resume);addEventListener('pageshow',resume);addEventListener('pagehide',resume);
  document.addEventListener('visibilitychange',resume);
  setTimeout(resume,1500);
