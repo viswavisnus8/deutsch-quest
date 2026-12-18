@@ -121,7 +121,7 @@
   }};
   async function init(){
     showIdentity();
-    if(!configured){activityReady=true;dispatchEvent(new Event('quest-identity'));status('Saved on this device · cloud setup pending');return;}
+    if(!configured){activityReady=true;dispatchEvent(new Event('quest-activity-ready'));status('Saved on this device · cloud setup pending');return;}
     try{
       const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/+esm');
       client=createClient(config.supabaseUrl,config.supabasePublishableKey,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
