@@ -6,7 +6,7 @@
   const byId=Object.fromEntries(bank.map(q=>[q.id,q]));
   const shuffle=items=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const total=level=>chapters[level].goal;
-  function fresh(attempt=0,level=1){const items=bank.filter(q=>q.level===level),start=(attempt*15)%items.length;const ids=Array.from({length:15},(_,i)=>items[(start+i)%items.length].id);return {attempt,index:0,ids:attempt?shuffle(ids):ids,answers:{},words:[]};}
+  function fresh(attempt=0,level=1){const items=bank.filter(q=>q.level===level&&!window.QUEST_RETIRED_IDS?.has(q.id)),start=(attempt*15)%items.length;const ids=Array.from({length:15},(_,i)=>items[(start+i)%items.length].id);return {attempt,index:0,ids:attempt?shuffle(ids):ids,answers:{},words:[]};}
   function empty(){return {version:3,level:1,best:Object.fromEntries(levels.map(n=>[n,0])),proofs:{},rounds:{1:fresh()}};}
   const passed=(p,l)=>Boolean(p.proofs?.[l]);
   window.questLessonPassed=passed;
